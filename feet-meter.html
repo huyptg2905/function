@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Chuyển đổi Feet và Meters</title>
+</head>
+
+<body>
+    <h3>Feet sang Meters</h3>
+    <input type="number" id="footInput" placeholder="Nhập feet">
+    <button onclick="convertFoot()">Đổi sang meters</button>
+    <p id="footResult"></p>
+
+    <h3>Meters sang Feet</h3>
+    <input type="number" id="meterInput" placeholder="Nhập meters">
+    <button onclick="convertMeter()">Đổi sang feet</button>
+    <p id="meterResult"></p>
+
+    <h3>Bảng kiểm tra</h3>
+    <table border="1" cellpadding="6">
+        <thead>
+            <tr>
+                <th>Feet</th>
+                <th>Meters</th>
+                <th>Meters</th>
+                <th>Feet</th>
+            </tr>
+        </thead>
+        <tbody id="testTable"></tbody>
+    </table>
+
+    <script>
+        function footToMeter(foot) {
+            return 0.305 * foot;
+        }
+
+        function meterToFoot(meter) {
+            return 3.279 * meter;
+        }
+
+        function convertFoot() {
+            const foot = Number(document.getElementById("footInput").value);
+            const meter = footToMeter(foot);
+            document.getElementById("footResult").textContent = `${foot} feet = ${meter.toFixed(3)} meters`;
+        }
+
+        function convertMeter() {
+            const meter = Number(document.getElementById("meterInput").value);
+            const foot = meterToFoot(meter);
+            document.getElementById("meterResult").textContent = `${meter} meters = ${foot.toFixed(3)} feet`;
+        }
+
+        // Kiểm tra bằng bảng mẫu
+        const feetSamples = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+        const meterSamples = [20, 25, 30, 35, 40, 45, 50, 55, 60, 65];
+        const tbody = document.getElementById("testTable");
+
+        for (let i = 0; i < feetSamples.length; i++) {
+            const f = feetSamples[i];
+            const mFromF = footToMeter(f).toFixed(3);
+
+            const m = meterSamples[i];
+            const fFromM = meterToFoot(m).toFixed(3);
+
+            tbody.innerHTML += `
+        <tr>
+          <td>${f}</td>
+          <td>${mFromF}</td>
+          <td>${m}</td>
+          <td>${fFromM}</td>
+        </tr>
+      `;
+        }
+    </script>
+</body>
+
+</html>
