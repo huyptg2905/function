@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Luyện tập hàm JavaScript</title>
+</head>
+
+<body>
+    <h3>Mở Console (F12) để xem toàn bộ kết quả kiểm tra</h3>
+    <pre id="output"></pre>
+
+    <script>
+        const logs = [];
+        function log(text) {
+            logs.push(text);
+            console.log(text);
+        }
+
+        // 1. Tính bình phương
+        function square(n) {
+            return n * n;
+        }
+        log("1. Bình phương của 5: " + square(5));
+
+        // 2. Tính diện tích và chu vi hình tròn
+        function circleArea(r) {
+            return Math.PI * r * r;
+        }
+        function circleCircumference(r) {
+            return 2 * Math.PI * r;
+        }
+        const r = 3;
+        log(`2. Hình tròn r=${r}: diện tích = ${circleArea(r).toFixed(2)}, chu vi = ${circleCircumference(r).toFixed(2)}`);
+
+        // 3. Tính giai thừa
+        function factorial(n) {
+            if (!Number.isInteger(n) || n < 0) return null;
+            let result = 1;
+            for (let i = 2; i <= n; i++) {
+                result *= i;
+            }
+            return result;
+        }
+        log("3. Giai thừa của 5: " + factorial(5));
+
+        // 4. Kiểm tra ký tự số
+        function isDigitChar(ch) {
+            return typeof ch === "string" && ch.length === 1 && ch >= "0" && ch <= "9";
+        }
+        log(`4. Kiểm tra ký tự số: '7' -> ${isDigitChar("7")}, 'a' -> ${isDigitChar("a")}, '12' -> ${isDigitChar("12")}`);
+
+        // 5. Tìm số nguyên nhỏ nhất trong 3 số
+        function minOfThree(a, b, c) {
+            let min = a;
+            if (b < min) min = b;
+            if (c < min) min = c;
+            return min;
+        }
+        log("5. Nhỏ nhất trong (10, -3, 7): " + minOfThree(10, -3, 7));
+
+        // 6. Kiểm tra số nguyên dương
+        function isPositiveInt(n) {
+            return typeof n === "number" && Number.isInteger(n) && n > 0;
+        }
+        log(`6. Số nguyên dương: 4 -> ${isPositiveInt(4)}, 0 -> ${isPositiveInt(0)}, -2 -> ${isPositiveInt(-2)}`);
+
+        // 7. Đổi chỗ hai số nguyên
+        // Lưu ý: JS truyền tham trị nên hàm không đổi trực tiếp 2 biến gốc bên ngoài,
+        // thường trả về mảng [b, a] hoặc đổi trên object/mảng.
+        function swapNumbers(a, b) {
+            return [b, a];
+        }
+        let x = 10, y = 20;
+        [x, y] = swapNumbers(x, y);
+        log(`7. Sau khi đổi chỗ: x = ${x}, y = ${y}`);
+
+        // 8. Đảo ngược mảng số nguyên
+        function reverseArray(arr) {
+            const copy = [...arr];
+            let left = 0;
+            let right = copy.length - 1;
+            while (left < right) {
+                const temp = copy[left];
+                copy[left] = copy[right];
+                copy[right] = temp;
+                left++;
+                right--;
+            }
+            return copy;
+        }
+        const nums = [1, 2, 3, 4, 5];
+        log(`8. Đảo ngược [${nums.join(", ")}] -> [${reverseArray(nums).join(", ")}]`);
+
+        // 9. Kiểm tra ký tự trong mảng (có -> số lần xuất hiện, không -> -1)
+        function countCharInArray(arr, target) {
+            let count = 0;
+            for (let i = 0; i < arr.length; i++) {
+                if (arr[i] === target) count++;
+            }
+            return count > 0 ? count : -1;
+        }
+        const chars = ["a", "b", "a", "c", "a"];
+        log(`9. Đếm 'a' -> ${countCharInArray(chars, "a")}, đếm 'z' -> ${countCharInArray(chars, "z")}`);
+
+        document.getElementById("output").textContent = logs.join("\n");
+    </script>
+</body>
+
+</html>
